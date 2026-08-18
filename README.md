@@ -23,18 +23,24 @@ Pass configuration options either via
 
 List of configuration options:
 
-| Option          | Description                                                        | Default         |
-| --------------- | ------------------------------------------------------------------ | --------------- |
-| `FHUB_ENV`      | Environment to run the tests against (local, staging, production). | `local`         |
-| `FHUB_BASE_URL` | Override the base URL for the selected environment.                | Don't override. |
-| `FHUB_USERNAME` | Username for the FashionHub test account.                          | None (required) |
-| `FHUB_PASSWORD` | Password for the FashionHub test account.                          | None (required) |
+| Option             | Description                                                        |
+| ------------------ | ------------------------------------------------------------------ |
+| `FHUB_ENV`         | Environment to run the tests against (local, staging, production). |
+| `FHUB_BASE_URL`    | Optionally override the base URL for the selected environment.     |
+| `FHUB_USERNAME`    | Username for the FashionHub test account.                          |
+| `FHUB_PASSWORD`    | Password for the FashionHub test account.                          |
+| `FHUB_GITHUB_REPO` | GitHub repository for the project in `owner/repository` format.    |
 
 ## Run the tests
 
 ```bash
 npm test
 ```
+
+## Test results
+
+The `test-results/` directory contains generated test outputs.
+Test Case 4 stores CSV files with the open pull requests from the project's GitHub repository.
 
 ## Local app startup
 
