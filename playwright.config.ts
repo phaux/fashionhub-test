@@ -13,16 +13,19 @@ const envMap: Record<string, string> = {
   production: "https://pocketaces2.github.io/fashionhub/",
 };
 
-const envName = process.env.FHUB_ENV?.toLowerCase() ?? "production";
+const envName = process.env.FHUB_ENV?.toLowerCase();
 
-const baseURL =
-  process.env.FHUB_BASE_URL ?? envMap[envName] ?? envMap.production;
+if (envName == null || !Object.hasOwn(envMap, envName)) {
+  throw new Error(`Invalid FHUB_ENV: ${JSON.stringify(envName ?? null)}`);
+}
 
 export default defineConfig({
   testDir: "./tests",
   timeout: 5_000,
   retries: 2,
-  use: { baseURL },
+  use: {
+    baseURL: envMap[envName],
+  },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "firefox", use: { ...devices["Desktop Firefox"] } },

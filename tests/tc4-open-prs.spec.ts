@@ -7,14 +7,11 @@ test.describe("Open pull requests", () => {
 
   test("should export open PRs to CSV", async ({ request }, testInfo) => {
     expect(
-      process.env.FHUB_GITHUB_REPO,
-      "FHUB_GITHUB_REPO must be set in owner/repository format",
+      process.env.FHUB_GH_REPO,
+      "FHUB_GH_REPO must be set in owner/repository format",
     ).toMatch(/^[^/\s]+\/[^/\s]+$/);
 
-    const pullRequests = await getOpenPRs(
-      request,
-      process.env.FHUB_GITHUB_REPO!,
-    );
+    const pullRequests = await getOpenPRs(request, process.env.FHUB_GH_REPO!);
     const csv = toCsv(pullRequests);
     const outputPath = `test-results/tc4-open-prs-${testInfo.project.name}.csv`;
 

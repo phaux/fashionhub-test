@@ -21,15 +21,16 @@ Pass configuration options either via
 - environment variables (e.g. `OPT=VAL npm test`),
 - or a `.env` config file in the project root (see `.env.example`).
 
+Environment variables have precedence over the values in `.env` file.
+
 List of configuration options:
 
-| Option             | Description                                                        |
-| ------------------ | ------------------------------------------------------------------ |
-| `FHUB_ENV`         | Environment to run the tests against (local, staging, production). |
-| `FHUB_BASE_URL`    | Optionally override the base URL for the selected environment.     |
-| `FHUB_USERNAME`    | Username for the FashionHub test account.                          |
-| `FHUB_PASSWORD`    | Password for the FashionHub test account.                          |
-| `FHUB_GITHUB_REPO` | GitHub repository for the project in `owner/repository` format.    |
+| Option          | Description                                                        |
+| --------------- | ------------------------------------------------------------------ |
+| `FHUB_ENV`      | Environment to run the tests against (local, staging, production). |
+| `FHUB_USERNAME` | Username for the FashionHub test account.                          |
+| `FHUB_PASSWORD` | Password for the FashionHub test account.                          |
+| `FHUB_GH_REPO`  | GitHub repository for the project in `owner/repository` format.    |
 
 ## Run the tests
 
